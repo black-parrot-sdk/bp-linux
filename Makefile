@@ -1,7 +1,8 @@
 
 TOP                ?= $(shell git rev-parse --show-toplevel)
 BP_SDK_DIR         ?= $(TOP)/..
-BP_SDK_INSTALL_DIR ?= $(BP_SDK_DIR)/install
+# The SDK's top-level Makefile exports its install directory as BP_INSTALL_DIR
+BP_SDK_INSTALL_DIR ?= $(or $(BP_INSTALL_DIR),$(BP_SDK_DIR)/install)
 BP_SDK_BIN_DIR     ?= $(BP_SDK_INSTALL_DIR)/bin
 BP_SDK_LIB_DIR     ?= $(BP_SDK_INSTALL_DIR)/lib
 BP_SDK_LIB_DIR64   ?= $(BP_SDK_INSTALL_DIR)/lib64
@@ -14,7 +15,7 @@ export CROSS_COMPILE ?= $(LINUX_TARGET)-
 export RISCV ?= $(BP_SDK_INSTALL_DIR)
 export PATH
 
-PYTHON ?= python
+PYTHON ?= python3
 DTC ?= dtc
 GIT ?= git
 WGET ?= wget
